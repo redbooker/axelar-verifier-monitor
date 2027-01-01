@@ -1,0 +1,776 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  />
+  <title>Verifier Monitor · Redbooker</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f4f6f9;
+      color: #14243b;
+      font:
+        14px/1.5 system-ui,
+        sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+    main,
+    nav {
+      max-width: 1180px;
+      padding: 0 24px;
+      margin: auto;
+    }
+    header {
+      background: #102036;
+      color: #fff;
+    }
+    nav,
+    .line,
+    .tabs,
+    .bar,
+    footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    nav {
+      min-height: 68px;
+      padding-block: 12px;
+    }
+    nav b {
+      letter-spacing: 1.6px;
+      font-size: 13px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    nav small {
+      color: #c5d3e7;
+    }
+    h1,
+    h2,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font-size: clamp(25px, 4vw, 36px);
+      letter-spacing: -1.3px;
+    }
+    h2 {
+      font-size: 18px;
+      letter-spacing: -0.4px;
+    }
+    p,
+    small,
+    summary {
+      color: #53657d;
+    }
+    small {
+      font-size: 12px;
+    }
+    a {
+      color: #1560ac;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    button,
+    select,
+    input {
+      font: inherit;
+      border: 1px solid #d5deea;
+      background: white;
+      border-radius: 8px;
+      padding: 8px 12px;
+      color: inherit;
+      max-width: 100%;
+    }
+    button,
+    select,
+    summary {
+      cursor: pointer;
+    }
+    button:hover,
+    tr[data-id]:hover {
+      background: #ebf2fc;
+    }
+    .tabs {
+      gap: 3px;
+      padding: 4px;
+      background: #e4e9f1;
+      border-radius: 11px;
+    }
+    .tabs button {
+      background: transparent;
+      border: none;
+      font-weight: 600;
+    }
+    .tabs .on {
+      background: #fff;
+      box-shadow: 0 1px 5px #14243b22;
+      color: #154cb7;
+    }
+    .title {
+      margin: 26px 0 18px;
+    }
+    .box {
+      background: white;
+      border: 1px solid #dfe5ee;
+      border-radius: 16px;
+      margin: 16px 0;
+      overflow: hidden;
+    }
+    .feature {
+      background: #10233e;
+      color: white;
+      border: 0;
+      padding: 24px;
+    }
+    .feature p,
+    .feature small {
+      color: #afc5df;
+    }
+    .feature a {
+      color: #82ebce;
+    }
+    .feature h2 {
+      font-size: 25px;
+    }
+    .feature select {
+      background: #1d3554;
+      border-color: #516685;
+      max-width: 250px;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      margin-top: 22px;
+      border-top: 1px solid #354c6a;
+      padding-top: 18px;
+      gap: 15px;
+    }
+    .stat b {
+      display: block;
+      font-size: clamp(22px, 3vw, 32px);
+      letter-spacing: -1px;
+    }
+    .stat:first-child b {
+      color: #72e6c6;
+    }
+    .line.pad {
+      padding: 18px 20px;
+    }
+    .scroll {
+      overflow: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      white-space: nowrap;
+    }
+    td,
+    th {
+      text-align: right;
+      padding: 10px 19px;
+      border-top: 1px solid #e7ebf1;
+    }
+    th {
+      font-size: 12px;
+      color: #51627a;
+      background: #f8fafc;
+      font-weight: 600;
+    }
+    td:first-child,
+    th:first-child,
+    .left {
+      text-align: left;
+    }
+    td:first-child {
+      font-weight: 600;
+    }
+    tr[data-id] {
+      cursor: pointer;
+    }
+    .chosen {
+      background: #e8f4ff;
+    }
+    .warn {
+      color: #a44903;
+      font-weight: 650;
+    }
+    .ok {
+      color: #007354;
+    }
+    .meter {
+      height: 6px;
+      border-radius: 4px;
+      width: 90px;
+      display: inline-block;
+      background: #e2e8f0;
+      margin-right: 12px;
+      vertical-align: middle;
+      overflow: hidden;
+    }
+    .meter i {
+      height: 100%;
+      background: #15ad91;
+      display: block;
+    }
+    .note {
+      font-size: 13px;
+      padding: 13px 16px;
+      border: 1px solid #f0d7b3;
+      background: #fff7e7;
+      color: #814002;
+      border-radius: 10px;
+    }
+    .plain {
+      padding: 0;
+      border: 0;
+      background: none;
+      font-weight: 600;
+      color: #155ca6;
+    }
+    .bar {
+      justify-content: flex-start;
+      gap: 8px;
+    }
+    .tag {
+      border-radius: 5px;
+      background: #dcf4ee;
+      padding: 4px 8px;
+      color: #006953;
+      font-size: 12px;
+    }
+    details {
+      padding: 15px 20px;
+    }
+    summary {
+      font-weight: 600;
+    }
+    details p {
+      margin: 10px 0;
+    }
+    footer {
+      margin: 24px 0 36px;
+      color: #53657d;
+      font-size: 13px;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    @media (max-width: 740px) {
+      main,
+      nav {
+        padding-inline: 13px;
+      }
+      .feature {
+        padding: 17px;
+      }
+      .stats {
+        grid-template-columns: 1fr 1fr;
+      }
+      .line.pad {
+        padding: 15px;
+      }
+      th,
+      td {
+        padding: 10px 12px;
+      }
+      .meter {
+        display: none;
+      }
+      .title {
+        margin-top: 16px;
+      }
+      nav small {
+        font-size: 11px;
+      }
+      .bar input {
+        width: 150px;
+      }
+      .scroll td:first-child,
+      .scroll th:first-child {
+        position: sticky;
+        left: 0;
+        background: #f9fbfe;
+      }
+      .feature select {
+        max-width: 100%;
+      }
+    }
+  </style>
+  <header>
+    <nav>
+      <b
+        ><svg
+          width="32"
+          height="32"
+          viewBox="0 0 32 32"
+          fill="none"
+          stroke="#75f4d0"
+          stroke-width="3"
+        >
+          <path d="M2 25 15 4l14 21H18l-5-8M6 17l8 12" /></svg
+        >REDBOOKER &nbsp; / &nbsp; AXELAR</b
+      ><small id="stamp"></small>
+    </nav>
+  </header>
+  <main>
+    <div class="line title">
+      <div>
+        <h1>Verifier Monitor</h1>
+        <p>Amplifier mainnet · <span id="counts"></span></p>
+      </div>
+      <div class="tabs" id="periods"></div>
+    </div>
+    <div class="note" hidden id="notice"></div>
+    <section class="box feature">
+      <div class="line">
+        <div>
+          <h2 id="name"></h2>
+          <a id="link" target="_blank" rel="noopener"></a>
+        </div>
+        <select id="who" aria-label="Inspect verifier"></select>
+      </div>
+      <div id="stats" class="stats"></div>
+    </section>
+    <section class="box">
+      <div class="line pad">
+        <div>
+          <h2>Network breakdown</h2>
+          <p id="subtitle"></p>
+        </div>
+        <div class="bar">
+          <span class="tag" id="coverage"></span
+          ><button id="exportNet">Network CSV ↓</button>
+        </div>
+      </div>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Network</th>
+              <th>Active / signer</th>
+              <th>Votes</th>
+              <th>Signings</th>
+              <th>Uncredited</th>
+              <th>Event share</th>
+            </tr>
+          </thead>
+          <tbody id="chains"></tbody>
+        </table>
+      </div>
+    </section>
+    <section class="box">
+      <div class="line pad">
+        <div>
+          <h2>Verifier comparison</h2>
+          <p>Pick a name to inspect its network breakdown.</p>
+        </div>
+        <div class="bar">
+          <select id="filter" aria-label="Rank within network"></select
+          ><input
+            id="search"
+            type="search"
+            placeholder="Name or address"
+            aria-label="Filter operators"
+          /><button id="download">CSV ↓</button>
+        </div>
+      </div>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th class="left">Operator</th>
+              <th>Active</th>
+              <th>Signers</th>
+              <th>Votes</th>
+              <th>Signings</th>
+              <th>Event share</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <details open>
+        <summary>How to read these numbers</summary>
+        <p>
+          Event share divides an address’s credited votes and signings by all
+          events in the selected pools. All events have equal weight. An
+          uncredited event may reflect membership, eligibility or timing. It
+          does not establish a missed duty or downtime.
+        </p>
+        <p>
+          Rank compares addresses active in the selected scope at snapshot
+          height. Ties share a rank. Other addresses with past activity or
+          signer status are shown without a rank. The top card always covers all
+          networks. This is an independent metric, unrelated to Axelar's
+          operator selection.
+        </p>
+        <p>
+          Sources: Axelar Rewards, ServiceRegistry and MultisigProver contracts.
+          Network CSV includes starting block heights and UTC bounds. Operator
+          names are static aliases. Verify addresses on Axelarscan.
+        </p>
+      </details>
+    </section>
+    <footer>
+      <span
+        >Independent tool by
+        <a href="https://github.com/redbooker">Redbooker</a> · Snapshot
+        view</span
+      ><a href="https://axelarscan.io/verifiers">Axelarscan ↗</a>
+    </footer>
+  </main>
+  <script type="application/json" id="payload">
+    "PAYLOAD_TOKEN"
+  </script>
+  <script>
+    const data = JSON.parse(document.getElementById("payload").textContent);
+    const $ = (id) => document.getElementById(id),
+      nets = Object.keys(data.chains);
+    const esc = (s) =>
+      String(s)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    const utc = (t) =>
+      new Date(t * 1000).toISOString().slice(0, 19).replace("T", " ") + " UTC";
+    const fmt = (x) => x.toLocaleString("en-US"),
+      pct = (x, y) => (y ? ((100 * x) / y).toFixed(2) + "%" : "—"),
+      ratio = (x, y) => fmt(x) + " / " + fmt(y);
+    const pretty = (n) =>
+      ({ xrpl: "XRPL", "xrpl-evm": "XRPL EVM" })[n] ||
+      n[0].toUpperCase() + n.slice(1);
+    const short = (a) => a.slice(0, 11) + "…" + a.slice(-6),
+      label = (a) => data.names[a] || short(a);
+    const params = new URLSearchParams(location.search);
+    let d = [7, 30, 90].includes(+params.get("days"))
+        ? +params.get("days")
+        : 30,
+      selected = "axelar1kr5f2wrq9l2denmvfqfky7f8rd07wk9kygxjak",
+      ranking = [],
+      breakdown = [];
+    const ids = new Set([selected]);
+    for (const ch of Object.values(data.chains)) {
+      for (const a of [...ch.active, ...ch.signers]) ids.add(a);
+      for (const t of ["v", "s"])
+        for (const [, map] of Object.values(ch[t]))
+          for (const a of Object.keys(map)) ids.add(a);
+    }
+    if (ids.has(params.get("verifier"))) selected = params.get("verifier");
+    function tally(a, scope) {
+      const r = { a, v: 0, s: 0, V: 0, S: 0, active: 0, signers: 0 };
+      for (const n of scope) {
+        const c = data.chains[n];
+        r.active += Number(c.active.includes(a));
+        r.signers += Number(c.signers.includes(a));
+        for (const t of ["v", "s"]) {
+          const [total, map] = c[t][d];
+          r[t] += map[a] || 0;
+          r[t.toUpperCase()] += total;
+        }
+      }
+      r.total = r.V + r.S;
+      r.score = r.v + r.s;
+      r.share = pct(r.score, r.total);
+      return r;
+    }
+    function ranked(scope) {
+      const all = [...ids]
+        .map((a) => tally(a, scope))
+        .filter((r) => r.active || r.signers || r.score || r.a === selected);
+      for (const r of all)
+        r.rank =
+          r.active && r.total
+            ? 1 + all.filter((x) => x.active && x.score > r.score).length
+            : null;
+      return all.sort(
+        (a, b) =>
+          (a.rank || 9999) - (b.rank || 9999) ||
+          b.score - a.score ||
+          label(a.a).localeCompare(label(b.a)),
+      );
+    }
+    $("stamp").textContent = utc(data.time) + "  ·  Block " + fmt(data.end);
+    $("who").innerHTML = [...ids]
+      .sort((a, b) => label(a).localeCompare(label(b)))
+      .map(
+        (a) => '<option value="' + esc(a) + '">' + esc(label(a)) + "</option>",
+      )
+      .join("");
+    $("filter").innerHTML =
+      '<option value="">All networks</option>' +
+      nets
+        .map((n) => '<option value="' + n + '">' + pretty(n) + "</option>")
+        .join("");
+    function render() {
+      if (location.protocol.startsWith("http")) {
+        const qs = new URLSearchParams({
+          verifier: selected,
+          days: d,
+          chain: $("filter").value,
+        });
+        history.replaceState(null, "", "?" + qs);
+      }
+
+      const all = ranked(nets),
+        r = all.find((x) => x.a === selected),
+        active = all.filter((x) => x.active).length;
+      const tied = r.rank && all.filter((x) => x.rank === r.rank).length > 1;
+      $("periods").innerHTML = [7, 30, 90]
+        .map(
+          (x) =>
+            '<button data-days="' +
+            x +
+            '" class="' +
+            (x === d ? "on" : "") +
+            '">' +
+            x +
+            " days</button>",
+        )
+        .join("");
+      $("counts").textContent =
+        nets.length + " networks · " + active + " active verifiers";
+      $("who").value = selected;
+      $("name").textContent = label(selected);
+      $("link").textContent = short(selected) + " ↗";
+      $("link").href =
+        "https://axelarscan.io/verifier/" + encodeURIComponent(selected);
+      $("stats").innerHTML = [
+        ["Event share", r.share, ratio(r.score, r.total) + " credits"],
+        ["Votes", pct(r.v, r.V), ratio(r.v, r.V)],
+        ["Signings", pct(r.s, r.S), ratio(r.s, r.S)],
+        [
+          tied ? "Network rank · tied" : "Network rank",
+          r.rank ? "#" + r.rank + " / " + active : "—",
+          fmt(r.total - r.score) + " uncredited",
+        ],
+      ]
+        .map(
+          ([k, v, x]) =>
+            '<div class="stat"><small>' +
+            k +
+            "</small><b>" +
+            v +
+            "</b><small>" +
+            x +
+            "</small></div>",
+        )
+        .join("");
+      $("coverage").textContent = r.active + " / " + nets.length + " active";
+      $("subtitle").textContent =
+        label(selected) + " · " + d + " days · credited / total";
+      const starts = [];
+      breakdown = nets.map((n) => {
+        const x = tally(selected, [n]),
+          c = data.chains[n];
+        x.n = n;
+        for (const t of ["v", "s"]) {
+          const h = c[t][d][2];
+          x[t + "Block"] = h;
+          x[t + "Start"] = utc(data.adjusted[h] ?? data.time - d * 86400);
+          if (h !== data.cuts[d] + 1) starts.push(data.adjusted[h]);
+        }
+        return x;
+      });
+      $("notice").hidden = !starts.length;
+      $("notice").textContent = starts.length
+        ? "Approximate window · " +
+          starts.length +
+          " pools use the nearest epoch boundary because historical state was unavailable. Adjusted starts range from " +
+          utc(Math.min(...starts)) +
+          " to " +
+          utc(Math.max(...starts)) +
+          "."
+        : "";
+      $("chains").innerHTML = breakdown
+        .map(
+          (x) =>
+            "<tr><td>" +
+            pretty(x.n) +
+            "</td><td>" +
+            (x.active ? "Yes" : "No") +
+            " / " +
+            (x.signers ? "Yes" : "No") +
+            "</td><td>" +
+            ratio(x.v, x.V) +
+            "</td><td>" +
+            ratio(x.s, x.S) +
+            '</td><td class="' +
+            (x.total > x.score ? "warn" : "ok") +
+            '">' +
+            fmt(x.total - x.score) +
+            '</td><td><span class="meter"><i style="width:' +
+            (x.total ? x.share : "0%") +
+            '"></i></span>' +
+            x.share +
+            "</td></tr>",
+        )
+        .join("");
+      compare();
+    }
+    function compare() {
+      const scope = $("filter").value ? [$("filter").value] : nets,
+        query = $("search").value.toLowerCase().trim();
+      ranking = ranked(scope).filter((x) =>
+        (label(x.a) + " " + x.a).toLowerCase().includes(query),
+      );
+      $("rows").innerHTML =
+        ranking
+          .map(
+            (x) =>
+              '<tr data-id="' +
+              esc(x.a) +
+              '" class="' +
+              (x.a === selected ? "chosen" : "") +
+              '"><td>' +
+              (x.rank || "—") +
+              '</td><td class="left"><button class="plain" title="' +
+              esc(x.a) +
+              '">' +
+              esc(label(x.a)) +
+              "</button></td><td>" +
+              ratio(x.active, scope.length) +
+              "</td><td>" +
+              ratio(x.signers, scope.length) +
+              "</td><td>" +
+              ratio(x.v, x.V) +
+              "</td><td>" +
+              ratio(x.s, x.S) +
+              "</td><td><b>" +
+              x.share +
+              "</b></td></tr>",
+          )
+          .join("") || '<tr><td colspan="7">No matching address</td></tr>';
+    }
+    function csv(network) {
+      const table = [
+        [
+          "days",
+          "end_block",
+          "end_utc",
+          "scope",
+          "address",
+          "operator",
+          "active",
+          "signers",
+          "votes",
+          "polls",
+          "signed",
+          "signings",
+          "event_share",
+          "rank",
+          "vote_start_block",
+          "vote_from_utc",
+          "sign_start_block",
+          "sign_from_utc",
+          "approximate",
+        ],
+      ];
+      for (const x of network ? breakdown : ranking) {
+        const n = x.n || $("filter").value,
+          z = n ? breakdown.find((y) => y.n === n) : null;
+        table.push([
+          d,
+          data.end,
+          utc(data.time),
+          n || "all",
+          x.a,
+          label(x.a),
+          x.active,
+          x.signers,
+          x.v,
+          x.V,
+          x.s,
+          x.S,
+          x.share,
+          x.rank || "",
+          z?.vBlock || "",
+          z?.vStart || "",
+          z?.sBlock || "",
+          z?.sStart || "",
+          z
+            ? [z.vBlock, z.sBlock].some((h) => h !== data.cuts[d] + 1)
+            : !$("notice").hidden,
+        ]);
+      }
+      const body = table
+        .map((row) =>
+          row
+            .map(
+              (v) =>
+                '"' +
+                String(v)
+                  .replace(/^[=+@-]/, "'$&")
+                  .replaceAll('"', '""') +
+                '"',
+            )
+            .join(","),
+        )
+        .join("\r\n");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(
+        new Blob(["\ufeff" + body], { type: "text/csv" }),
+      );
+      a.download =
+        "axelar-" +
+        (network ? "networks" : "verifiers") +
+        "-" +
+        d +
+        "d-" +
+        data.end +
+        ".csv";
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    }
+    $("periods").onclick = (e) => {
+      if (e.target.dataset.days) {
+        d = +e.target.dataset.days;
+        render();
+      }
+    };
+    $("who").onchange = (e) => {
+      selected = e.target.value;
+      render();
+    };
+    $("rows").onclick = (e) => {
+      const row = e.target.closest("tr[data-id]");
+      if (row) {
+        selected = row.dataset.id;
+        render();
+        $("name").scrollIntoView({ block: "center" });
+      }
+    };
+    $("search").oninput = compare;
+    $("filter").onchange = render;
+    $("download").onclick = () => csv(false);
+    $("exportNet").onclick = () => csv(true);
+    if (nets.includes(params.get("chain")))
+      $("filter").value = params.get("chain");
+    render();
+    if (location.protocol.startsWith("http"))
+      setInterval(async () => {
+        try {
+          const result = await fetch(location.href, { cache: "no-store" });
+          if (!result.ok) return;
+          const html = new DOMParser().parseFromString(
+            await result.text(),
+            "text/html",
+          );
+          const latest = JSON.parse(html.getElementById("payload").textContent);
+          if (latest.end > data.end) location.reload();
+        } catch {}
+      }, 60000);
+  </script>
+</html>
