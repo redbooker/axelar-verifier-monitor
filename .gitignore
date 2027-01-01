@@ -1,0 +1,10 @@
+cache/
+__pycache__/
+.venv/
+.env*
+*.tmp
+*.log
+state.json
+index.html
+latest.json
+epochs.json.gz
