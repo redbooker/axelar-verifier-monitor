@@ -1,0 +1,74 @@
+{
+  "rewards": "axelar1harq5xe68lzl2kx4e5ch4k8840cgqnry567g0fgw7vt2atcuugrqfa7j5z",
+  "registry": "axelar1rpj2jjrv3vpugx9ake9kgk3s2kgwt0y60wtkmcgfml5m3et0mrls6nct9m",
+  "multisig": "axelar14a4ar5jh7ue4wg28jwsspf23r8k68j7g5d6d3fsttrhp42ajn4xq6zayy5",
+  "chains": {
+    "sui": [
+      "axelar1sykyha8kzf35kc5hplqk76kdufntjn6w45ntwlevwxp74dqr3rvsq7fazh",
+      "axelar1v8jrupu2rqpskwgtr69max0ajul92q8z5mdxd505m2hu3xc5jzcqm8zyc6"
+    ],
+    "stellar": [
+      "axelar1dalnx2yvmu3g3aau8m7fj426fk9u8dnzlr5azvqmr4x82rtclats8lhjmu",
+      "axelar1wdgp5xyqjyv5zsq86n6pah2lsmd46mn0gt4055mvvk6mezn9skqs6p93dg"
+    ],
+    "xrpl-evm": [
+      "axelar1q8kn9t39ddpce42atk0d6wpdudr6djqxmz689m3nxy92ck0nnftqxfsuyk",
+      "axelar198xehj5htckk75s8wcamxerxtdc45669zdqjmr69guveqntj9f6s5rqq55"
+    ],
+    "hedera": [
+      "axelar1q8q8qq59yv9wmhcreu5ykt4azsk83ttve4e7jyavt32k6jq862xsqexnfh",
+      "axelar1e7z2faehrvpwl3apq3srr8djp386urvm2fgw3yafmju6slphhe8skecrwk"
+    ],
+    "hyperliquid": [
+      "axelar1n64vk7l3zagh2eadkuhl7602lxluu86dn9smfxyp7c2e4v8pqj5sv4ypjr",
+      "axelar1fxd8rq5j6wluyc07vl9vqr4xmdxxm25l2gd6m2an20mn5fdnzy6qll2nxx"
+    ],
+    "monad": [
+      "axelar1u080xgqqu9zhl4e9hf2ktdny4pq6kc2pmh6u6mlv8nw5zjvcetvqqjzeu0",
+      "axelar1dt6apz0m2lkuls3ah2h7zw277r0v50668fxytqtdxv83yzs4n69qlutnpk"
+    ],
+    "solana": [
+      "axelar19gut3kvqf57gnu5ylq474qfgk4gg5ly89cs5kk4mde688lc5adsq6qyz4h",
+      "axelar1xdtjwhenmy80wckuntd2npd3zeqayy0q0l5dfy48g6wmu3p48pgqknnc9g"
+    ],
+    "arc": [
+      "axelar1ex6c4hxf8xmxz35xqdq02ftwp6xngwhfddjdyj77adnewv7p8pws0l6x8p",
+      "axelar1y7es3yxqq9ryex9nytkjk4hl4mh727kmxwk7kp07jscw50p6htjqkt8hfg"
+    ],
+    "robinhood": [
+      "axelar1lssejjyhuh0ygglh4m2mxz6msfn63nsw8whv0vytr3ysvk2dh8gsr54u6p",
+      "axelar1kkxq0eym2alfu08srsrwj4922nwaxldvavp2e0nt4r67gqa7m7dqpfmlh0"
+    ],
+    "xrpl": [
+      "axelar14rd4uyrqyl0tw75gjn8zqfppmy08t3x3wrsujeqp37l0hghduanscfvkz6",
+      "axelar15mhhuf887t6nfx2t0vuc6kx9w2uk65h939awmz6n7r6ggzyf659st25hff"
+    ]
+  },
+  "names": {
+    "axelar19f26mhy2x488my9pc6wr5x74t4gde8l8scq34g": "Blockhunter",
+    "axelar1d8xyrpwpqgp9m2xuaa8gwhgraqvq8y5unv924h": "LunaNova",
+    "axelar1kaeq00sgqvy65sngedc8dqwxerqzsg2xf7e72z": "Node.monster",
+    "axelar16ulxkme882pcwpp43rtmz7cxn95x9cqalmas5h": "Obase.vc",
+    "axelar1kr5f2wrq9l2denmvfqfky7f8rd07wk9kygxjak": "Redbooker",
+    "axelar1x0a0ylzsjrr57v2ymnsl0d770nt3pwktet9npg": "Rockaway Infra",
+    "axelar1g92hckcernmgm60tm527njl6j2cxysm7zg6ulk": "Quantnode",
+    "axelar1up6evve8slwnflmx0x096klxqh4ufaahsk9y0s": "Qubelabs",
+    "axelar1s2cf963rm0u6kxgker95dh5urmq0utqq3rezdn": "Inter Blockchain Services",
+    "axelar1lkg5zs5zgywc0ua9mpd9d63gdnl3ka9n07r5fg": "DSRV",
+    "axelar18mrzfgk63sv455c84gx0p70kl2e329gxnsmgsu": "Chainlayer",
+    "axelar15k8d4hqgytdxmcx3lhph2qagvt0r7683cchglj": "Stakin",
+    "axelar1p0z7ff4wru5yq0v2ny5h6vx5e6ceg06kqnhfpg": "axelar1",
+    "axelar1zhazt54ewqhva5pujhfyhr7sf39hm7myatmjtd": "Brightlystake",
+    "axelar1ensvyl4p5gkdmjcezgjd5se5ykxmdqagl67xgm": "Liquify",
+    "axelar1dqqeuwvpvn2dr7gw7clayshzdemgu7j9cluehl": "ContributionDAO",
+    "axelar1eu4zvmhum66mz7sd82sfnp6w2vfqj06gd4t8f5": "Validatrium",
+    "axelar1ym6xeu9xc8gfu5vh40a0httefxe63j537x5rle": "Nodiums",
+    "axelar1nppclnu328tgvxyvu0fmd6yder3r9mrrgusrj3": "Encapsulate",
+    "axelar1x9qfct58w0yxecmc294k0z39j8fqpa6nzhwwas": "AutoStake",
+    "axelar1hm3qzhevpsfpkxnwz89j9eu6fy8lf36sl6nsd8": "Enigma",
+    "axelar1uu6hl8uvkxjzwpuacaxwvh7ph3qjyragk62n2e": "P-OPS Team",
+    "axelar1qgwu4jjgeapqm82w4nslhwlzxa3mjd8fvn4xdx": "AlexZ",
+    "axelar1zqnwrhv35cyf65u0059a8rvw8njtqeqjckzhlx": "Polkachu",
+    "axelar1k4whz7vj0jurjlwmu3rnx7gfanme8wx4lhzecu": "axelar2"
+  }
+}
